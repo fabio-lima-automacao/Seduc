@@ -1,0 +1,224 @@
+/* Padrão Visual Institucional SEDUC - Secretaria de Educação */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Institucional */
+.seduc-header {
+    background-color: #065f46; /* Verde Oficial da Educação/Governo */
+    color: white;
+    padding: 20px 0;
+    border-bottom: 4px solid #047857;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.seduc-branding {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.badge-seduc {
+    background-color: #ffffff;
+    color: #065f46;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.doc-status {
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* Área de Conteúdo */
+.main-content {
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.form-section {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    color: #065f46;
+    font-size: 1.6rem;
+}
+
+.section-title p {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+/* Formulário e Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #f9fafb;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #065f46;
+    box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.1);
+}
+
+/* Tabela SEDUC */
+.academic-records {
+    margin-bottom: 40px;
+}
+
+.academic-records h3 {
+    color: #065f46;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.seduc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.seduc-table th, .seduc-table td {
+    border: 1px solid #e5e7eb;
+    padding: 12px;
+    text-align: left;
+}
+
+.seduc-table th {
+    background-color: #f3f4f6;
+    color: #374151;
+    font-weight: bold;
+}
+
+.seduc-table input {
+    width: 70px;
+    padding: 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Painel de Integração */
+.integration-panel {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.integration-panel h3 {
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.integration-panel p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-gmail { background-color: #ea4335; color: white; }
+.btn-gmail:hover { background-color: #d33828; }
+
+.btn-drive { background-color: #1a73e8; color: white; }
+.btn-drive:hover { background-color: #155cb4; }
+
+.btn-print { background-color: #374151; color: white; }
+.btn-print:hover { background-color: #1f2937; }
+
+.seduc-footer {
+    text-align: center;
+    padding: 25px 0;
+    color: #6b7280;
+    font-size: 0.85rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Layout para Impressão PDF Oficial */
+@media print {
+    body { background-color: white; }
+    .seduc-header, .integration-panel, .seduc-footer { display: none !important; }
+    .form-section { box-shadow: none; padding: 0; }
+    .seduc-table input { border: none; background: transparent; }
+}

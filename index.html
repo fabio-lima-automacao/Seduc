@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Secretaria Escolar - Padrão Homologado SEDUC</title>
+    <link rel="stylesheet" href="seduc_style.css">
+</head>
+<body>
+
+    <header class="seduc-header">
+        <div class="container header-flex">
+            <div class="seduc-branding">
+                <span class="badge-seduc">SEDUC</span>
+                <h1>Secretaria Escolar Digital</h1>
+            </div>
+            <p class="doc-status">✓ Modelo em conformidade com as diretrizes da Secretaria de Educação</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Formulário Oficial de Registro / Matrícula -->
+        <section class="form-section">
+            <div class="section-title">
+                <h2>Ficha de Matrícula e Registro do Aluno</h2>
+                <p>Preencha os dados regulamentares para emissão de documentos oficiais.</p>
+            </div>
+
+            <form id="seduc-form">
+                <div class="form-grid">
+                    <div class="form-group span-2">
+                        <label for="aluno-nome">Nome Completo do Aluno:</label>
+                        <input type="text" id="aluno-nome" required placeholder="Ex: João Silva de Souza">
+                    </div>
+                    <div class="form-group">
+                        <label for="aluno-inep">Código INEP / Matrícula:</label>
+                        <input type="text" id="aluno-inep" required placeholder="Ex: 12345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="aluno-nascimento">Data de Nascimento:</label>
+                        <input type="date" id="aluno-nascimento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aluno-turma">Série / Turma:</label>
+                        <input type="text" id="aluno-turma" required placeholder="Ex: 1º Ano E.M. - Turma A">
+                    </div>
+                    <div class="form-group">
+                        <label for="aluno-ano">Ano Letivo:</label>
+                        <input type="number" id="aluno-ano" value="2026" required>
+                    </div>
+                </div>
+
+                <!-- Notas e Rendimento Acadêmico -->
+                <div class="academic-records">
+                    <h3>Rendimento de Componentes Curriculares</h3>
+                    <table class="seduc-table">
+                        <thead>
+                            <tr>
+                                <th>Disciplina</th>
+                                <th>1º Bimestre</th>
+                                <th>2º Bimestre</th>
+                                <th>3º Bimestre</th>
+                                <th>4º Bimestre</th>
+                                <th>Frequência (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Língua Portuguesa</td>
+                                <td><input type="number" step="0.1" class="nota" id="lp-b1" value="8.5"></td>
+                                <td><input type="number" step="0.1" class="nota" id="lp-b2" value="7.0"></td>
+                                <td><input type="number" step="0.1" class="nota" id="lp-b3" value="9.0"></td>
+                                <td><input type="number" step="0.1" class="nota" id="lp-b4" value="8.0"></td>
+                                <td><input type="number" id="lp-freq" value="95"></td>
+                            </tr>
+                            <tr>
+                                <td>Matemática</td>
+                                <td><input type="number" step="0.1" class="nota" id="mat-b1" value="7.5"></td>
+                                <td><input type="number" step="0.1" class="nota" id="mat-b2" value="8.0"></td>
+                                <td><input type="number" step="0.1" class="nota" id="mat-b3" value="6.5"></td>
+                                <td><input type="number" step="0.1" class="nota" id="mat-b4" value="8.5"></td>
+                                <td><input type="number" id="mat-freq" value="92"></td>
+                            </tr>
+                            <tr>
+                                <td>História</td>
+                                <td><input type="number" step="0.1" class="nota" id="hist-b1" value="9.0"></td>
+                                <td><input type="number" step="0.1" class="nota" id="hist-b2" value="8.5"></td>
+                                <td><input type="number" step="0.1" class="nota" id="hist-b3" value="9.5"></td>
+                                <td><input type="number" step="0.1" class="nota" id="hist-b4" value="9.0"></td>
+                                <td><input type="number" id="hist-freq" value="98"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Painel de Integração e Envio (Google Drive / Gmail) -->
+                <div class="integration-panel">
+                    <h3>Integração e Envio de Documentos</h3>
+                    <p>Selecione uma das opções regulamentares de envio para a prestação de contas com a SEDUC ou arquivo escolar.</p>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-gmail" onclick="enviarParaGmail()">
+                            📬 Enviar p/ Gmail da SEDUC
+                        </button>
+                        <button type="button" class="btn btn-drive" onclick="enviarParaGoogleDrive()">
+                            💾 Exportar p/ Google Drive
+                        </button>
+                        <button type="button" class="btn btn-print" onclick="window.print()">
+                            🖨️ Gerar PDF Oficial
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="seduc-footer">
+        <p>Sistema de Secretaria Digital Independente v1.0 — Desenvolvido em conformidade técnica regulamentar.</p>
+    </footer>
+
+    <script src="seduc_script.js"></script>
+</body>
+</html>
